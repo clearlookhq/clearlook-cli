@@ -1,0 +1,11 @@
+{
+  "name": "clearlook-cli",
+  "version": "0.0.1",
+  "description": "Send crash symbol files (Android mapping, iOS dSYMs, React Native source maps) to Clearlook from your build.",
+  "license": "MIT",
+  "homepage": "https://docs.clearlook.dev",
+  "repository": "github:clearlookhq/clearlook-cli",
+  "bin": { "clearlook": "bin/clearlook.js" },
+  "files": ["bin"],
+  "engines": { "node": ">=18" }
+}
