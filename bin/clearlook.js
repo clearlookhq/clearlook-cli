@@ -3,6 +3,7 @@
 //
 //   clearlook symbols upload --kind proguard --app com.shop --version 2.3.0 --build 230 mapping.txt
 //   clearlook symbols upload --kind dsym     --app com.shop --version 2.3.0 --build 230 App.dSYM.zip
+//   clearlook symbols upload --kind flutter  --app com.shop --version 2.3.0 --build 230 build/symbols/app.android-arm64.symbols
 //   clearlook symbols upload --kind sourcemap --app com.shop --version 2.3.0 --build 230 \
 //       --bundle index.android.bundle index.android.bundle.map
 //
@@ -12,7 +13,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 function usage(code) {
-  console.log(`Usage: clearlook symbols upload --kind <proguard|dsym|sourcemap> --app <id> --version <v> [--build <n>] [--bundle <name>] [--host <url>] <file>
+  console.log(`Usage: clearlook symbols upload --kind <proguard|dsym|flutter|sourcemap> --app <id> --version <v> [--build <n>] [--bundle <name>] [--host <url>] <file>
 
 The upload token is read from CLEARLOOK_UPLOAD_TOKEN (make it on the App page in Clearlook, under Setup).`)
   process.exit(code)
@@ -35,7 +36,7 @@ async function main(argv) {
     console.error('clearlook: set CLEARLOOK_UPLOAD_TOKEN (the App page in Clearlook, under Setup). Skipping the upload.')
     return 0 // never break a build over a missing token
   }
-  if (!['proguard', 'dsym', 'sourcemap'].includes(opts.kind) || !opts.app || !opts.version || files.length !== 1) usage(1)
+  if (!['proguard', 'dsym', 'flutter', 'sourcemap'].includes(opts.kind) || !opts.app || !opts.version || files.length !== 1) usage(1)
   const file = files[0]
   const body = new FormData()
   for (const k of ['kind', 'app', 'version', 'build', 'bundle']) if (opts[k]) body.set(k, opts[k])
